@@ -9,7 +9,8 @@ body {
     }
     header{
         padding: 1.5rem 2rem;
-        border-bottom: 1px solid #a98467             
+        border-bottom: 1px solid #a98467;
+        background-color: #1e6091        
     }
     nav a {
         color:#f4a259;
