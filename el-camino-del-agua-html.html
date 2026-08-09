@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Camino del Agua — Refresquería</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --aqua: #3BBFA3;
+    --aqua-light: #7DD8C4;
+    --aqua-pale: #B8EDE3;
+    --pastel-mint: #D4F0EA;
+    --pastel-peach: #FDE8D8;
+    --pastel-rose: #FAD9E0;
+    --pastel-lavender: #E8DEFF;
+    --pastel-yellow: #FEF3C7;
+    --dark: #1A3A34;
+    --mid: #2E6B5E;
+    --text-soft: #4A7A72;
+    --white: #FFFDF9;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    background: var(--white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #2BA99C 0%, #3BBFA3 35%, #7DD8C4 65%, #C8EDE7 85%, #F0FAF7 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200'%3E%3Cpath fill='%23FFFDF9' fill-opacity='0.07' d='M0,100 C240,160 480,40 720,100 C960,160 1200,40 1440,100 L1440,200 L0,200Z'/%3E%3C/svg%3E") bottom/cover no-repeat;
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 9vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: #fff;
+    letter-spacing: -0.01em;
+    animation: fadeUp 1s 0.15s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .hero-sep {
+    width: 48px;
+    height: 1px;
+    background: rgba(255,255,255,0.5);
+    margin: 2rem auto;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.88);
+    max-width: 480px;
+    line-height: 1.6;
+    animation: fadeUp 1s 0.45s ease both;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.5);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    backdrop-filter: blur(8px);
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-wa:hover { background: rgba(255,255,255,0.3); transform: translateY(-2px); }
+  .btn-wa svg { width: 18px; height: 18px; }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.55);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: fadeUp 1.5s 1s ease both;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 36px;
+    background: rgba(255,255,255,0.4);
+    animation: scrollLine 2s 1.5s ease-in-out infinite;
+  }
+
+  /* ── FILOSOFÍA ── */
+  .section-filosofia {
+    background: linear-gradient(180deg, #F0FAF7 0%, #E8F7F2 100%);
+    padding: 7rem 2rem;
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--aqua);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--dark);
+    max-width: 600px;
+    margin: 0 auto 2rem;
+  }
+
+  .filosofia-text {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--text-soft);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .bamboo-row {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 3.5rem auto 0;
+    max-width: 500px;
+  }
+
+  .bamboo-pill {
+    background: rgba(59,191,163,0.1);
+    border: 1px solid rgba(59,191,163,0.25);
+    border-radius: 50px;
+    padding: 0.5rem 1.2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--mid);
+  }
+
+  /* ── PRODUCTOS ── */
+  .section-productos {
+    padding: 7rem 2rem;
+    background: linear-gradient(180deg, #E8F7F2 0%, #EDF8F4 40%, #FDE8D8 100%);
+  }
+
+  .section-productos .section-heading,
+  .section-productos .section-label { text-align: center; }
+  .section-productos .section-heading { margin-bottom: 3.5rem; }
+
+  .productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .producto-card {
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(59,191,163,0.2);
+    border-radius: 20px;
+    padding: 2rem 1.75rem;
+    backdrop-filter: blur(6px);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .producto-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .card-1::before { background: linear-gradient(90deg, #3BBFA3, #7DD8C4); }
+  .card-2::before { background: linear-gradient(90deg, #89CFF0, #B0E0F5); }
+  .card-3::before { background: linear-gradient(90deg, #A8D5BA, #C5E8D0); }
+  .card-4::before { background: linear-gradient(90deg, #F0B8D0, #F5CED9); }
+  .card-5::before { background: linear-gradient(90deg, #FDE68A, #FCA5A5); }
+
+  .producto-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(59,191,163,0.15); }
+
+  .producto-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .producto-nombre {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 0.6rem;
+    line-height: 1.2;
+  }
+
+  .producto-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text-soft);
+  }
+
+  /* ── UBICACION ── */
+  .section-ubicacion {
+    background: linear-gradient(180deg, #FDE8D8 0%, #FAD9E0 50%, #E8DEFF 100%);
+    padding: 7rem 2rem;
+    text-align: center;
+  }
+
+  .ubicacion-card {
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    max-width: 440px;
+    margin: 2.5rem auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .ubicacion-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    text-align: left;
+  }
+
+  .ubicacion-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(59,191,163,0.12);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--aqua);
+    font-size: 1rem;
+  }
+
+  .ubicacion-info strong {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--aqua);
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+  }
+  .ubicacion-info span {
+    font-size: 0.97rem;
+    color: var(--dark);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 3.5rem 2rem;
+    text-align: center;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--aqua-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-sub {
+    font-size: 0.78rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 2rem;
+  }
+
+  .footer-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #25D366;
+    color: #fff;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .footer-wa:hover { opacity: 0.9; transform: translateY(-2px); }
+  .footer-wa svg { width: 18px; height: 18px; }
+
+  .footer-copy {
+    margin-top: 2.5rem;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.2);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+
+  /* ── FLOAT WA ── */
+  .float-wa {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 52px;
+    height: 52px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 999;
+  }
+  .float-wa:hover { transform: scale(1.08); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+  .float-wa svg { width: 26px; height: 26px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollLine {
+    0%   { transform: scaleY(0); transform-origin: top; }
+    50%  { transform: scaleY(1); transform-origin: top; }
+    51%  { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 600px) {
+    .productos-grid { grid-template-columns: 1fr; }
+    .bamboo-row { flex-wrap: wrap; }
+    .ubicacion-card { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-label">Refresquería artesanal · Puerto Tejada, Cauca</p>
+  <h1 class="hero-title">El Camino<br><em>del Agua</em></h1>
+  <div class="hero-sep"></div>
+  <p class="hero-tagline">La vida fluye mejor cuando, como el bambú ante el viento, aprendemos a doblarnos sin rompernos.</p>
+  <div class="hero-cta">
+    <a class="btn-wa" href="https://wa.me/573124567890" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.855L.057 23.7a.5.5 0 00.614.633l5.98-1.57A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.95 9.95 0 01-5.193-1.457l-.372-.22-3.853 1.013 1.032-3.765-.242-.387A9.953 9.953 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Escríbenos
+    </a>
+  </div>
+  <div class="scroll-hint">descubre</div>
+</section>
+
+<!-- FILOSOFÍA -->
+<section class="section-filosofia">
+  <p class="section-label fade-in">Nuestra esencia</p>
+  <h2 class="section-heading fade-in">Fluir, no forzar.</h2>
+  <p class="filosofia-text fade-in">
+    En <em>El Camino del Agua</em> creemos que las mejores cosas llegan cuando dejamos de resistir. Cada refresco que preparamos lleva esa misma intención: ingredientes simples, sabor honesto, y un momento de calma en tu día.
+  </p>
+  <div class="bamboo-row fade-in">
+    <span class="bamboo-pill">Wu Wei</span>
+    <span class="bamboo-pill">Ziran</span>
+    <span class="bamboo-pill">Fluidez</span>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="section-productos">
+  <p class="section-label">Nuestros refrescos</p>
+  <h2 class="section-heading fade-in">Cinco caminos,<br>un mismo fluir.</h2>
+
+  <div class="productos-grid">
+
+    <div class="producto-card card-1 fade-in">
+      <div class="producto-icon">💧</div>
+      <h3 class="producto-nombre">Agua Fresca</h3>
+      <p class="producto-desc">Pura y cristalina. El primer sorbo que recuerda al cuerpo lo que es estar verdaderamente presente.</p>
+    </div>
+
+    <div class="producto-card card-2 fade-in">
+      <div class="producto-icon">🌊</div>
+      <h3 class="producto-nombre">Movimiento Tranquilo</h3>
+      <p class="producto-desc">Un fluir suave y constante que aquieta el ruido interior y devuelve el ritmo natural.</p>
+    </div>
+
+    <div class="producto-card card-3 fade-in">
+      <div class="producto-icon">🍃</div>
+      <h3 class="producto-nombre">Paso Sereno</h3>
+      <p class="producto-desc">La pausa perfecta entre un momento y el siguiente. Fresco como la sombra del bambú.</p>
+    </div>
+
+    <div class="producto-card card-4 fade-in">
+      <div class="producto-icon">🌸</div>
+      <h3 class="producto-nombre">Vida Suave</h3>
+      <p class="producto-desc">Dulzura que no apresura. Se desliza con calma, recordándonos que lo suave vence a lo duro.</p>
+    </div>
+
+    <div class="producto-card card-5 fade-in">
+      <div class="producto-icon">✨</div>
+      <h3 class="producto-nombre">Amor Acuático</h3>
+      <p class="producto-desc">Efervescente y vivo. Burbujas que suben como pensamientos alegres, con sabor a algo eterno.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- UBICACION -->
+<section class="section-ubicacion">
+  <p class="section-label fade-in">Encuéntranos</p>
+  <h2 class="section-heading fade-in" style="max-width:480px; margin: 0 auto;">Ven, siéntate, fluye.</h2>
+  <div class="ubicacion-card fade-in">
+
+    <div class="ubicacion-item">
+      <div class="ubicacion-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      </div>
+      <div class="ubicacion-info">
+        <strong>Ubicación</strong>
+        <span>Puerto Tejada, Cauca, Colombia</span>
+      </div>
+    </div>
+
+    <div class="ubicacion-item">
+      <div class="ubicacion-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.83a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <div class="ubicacion-info">
+        <strong>WhatsApp</strong>
+        <span>+57 312 456 7890</span>
+      </div>
+    </div>
+
+    <a class="footer-wa" href="https://wa.me/573124567890" target="_blank" style="margin-top:0.5rem; justify-content:center;">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.855L.057 23.7a.5.5 0 00.614.633l5.98-1.57A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.95 9.95 0 01-5.193-1.457l-.372-.22-3.853 1.013 1.032-3.765-.242-.387A9.953 9.953 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Pedir por WhatsApp
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-brand">El Camino del Agua</p>
+  <p class="footer-sub">Refresquería · Puerto Tejada, Cauca</p>
+  <a class="footer-wa" href="https://wa.me/573124567890" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.855L.057 23.7a.5.5 0 00.614.633l5.98-1.57A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.95 9.95 0 01-5.193-1.457l-.372-.22-3.853 1.013 1.032-3.765-.242-.387A9.953 9.953 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    Escríbenos
+  </a>
+  <p class="footer-copy">Como el agua, encontramos siempre el camino.</p>
+</footer>
+
+<!-- FLOAT BUTTON -->
+<a class="float-wa" href="https://wa.me/573124567890" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.855L.057 23.7a.5.5 0 00.614.633l5.98-1.57A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.95 9.95 0 01-5.193-1.457l-.372-.22-3.853 1.013 1.032-3.765-.242-.387A9.953 9.953 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
